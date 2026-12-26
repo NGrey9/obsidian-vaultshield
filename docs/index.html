@@ -3,6 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';"
+    />
     <title>VaultShield — Local-First Secret, PII &amp; AI-Prompt Redaction Guard for Obsidian</title>
     <meta
       name="description"
@@ -268,8 +272,10 @@ npx vaultshield scan ./my-vault --allowlist "templates/**" --fail-on high</code>
           <div class="section-header">
             <h2>Honest MIT Free Core + One-Time Pro Licenses</h2>
             <p>
-              Core note protection stays free and MIT-licensed forever. Pro licenses are verified
-              via Polar.sh (fail-closed) only if you enter a license key in plugin settings.
+              Core note protection stays free and MIT-licensed forever. Optional Pro licenses are
+              sold directly in USD via Polar.sh (Merchant of Record, global VAT/GST invoice,
+              14-day refund policy) and validated fail-closed only if you enter a license key in
+              plugin settings.
             </p>
           </div>
 
@@ -292,42 +298,44 @@ npx vaultshield scan ./my-vault --allowlist "templates/**" --fail-on high</code>
             <article class="card pricing-card pricing-card-featured">
               <h3>Pro Solo</h3>
               <div class="price-tag">$24</div>
-              <div class="price-sub">One-time via Polar.sh · Individual vault owner</div>
+              <div class="price-sub">One-time via Polar.sh · Individual license · 3 devices</div>
               <ul class="feature-list">
                 <li>Everything in Free Core</li>
                 <li>Custom Regex Ruleset with ReDoS safety validation</li>
                 <li>Vault-wide Markdown, JSON &amp; SARIF 2.1.0 export inside Obsidian</li>
                 <li>Deterministic Pseudonymization (<code>[EMAIL_1]</code>, <code>[API_KEY_1]</code>) + session map</li>
-                <li>Prefix <code>VSHIELD-</code> license key with local fail-closed gate</li>
+                <li>Instant <code>VSHIELD-...</code> license key (3 devices) with fail-closed gate</li>
               </ul>
               <a
                 class="btn btn-primary"
-                href="https://ngrey9.github.io/veristack-studio/#contact"
+                data-polar-checkout="vaultshield-solo"
+                href="https://buy.polar.sh/polar_cl_R03T6zzlREf8CQoz9aMsKToWfpHrIcNnqFak44UNwpH"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Request Pro Solo ($24)
+                Buy Pro Solo — $24 ↗
               </a>
             </article>
 
             <article class="card pricing-card">
               <h3>Pro Team</h3>
               <div class="price-tag">$49</div>
-              <div class="price-sub">One-time via Polar.sh · Up to 10 team vaults</div>
+              <div class="price-sub">One-time via Polar.sh · Up to 10 seats</div>
               <ul class="feature-list">
                 <li>Everything in Pro Solo</li>
                 <li>Shared team custom ruleset presets for internal tokens</li>
-                <li>Prefix <code>VSHIELD-TEAM-</code> license key for team setups</li>
+                <li>Instant <code>VSHIELD-TEAM-...</code> license key (10 seats)</li>
                 <li>Priority email support for CI / <code>obsidian-git</code> hook rollout</li>
-                <li>Direct invoice receipt via VeriStack Studio / Polar.sh</li>
+                <li>Tax/VAT invoice &amp; 14-day refund guarantee via Polar.sh</li>
               </ul>
               <a
                 class="btn btn-emerald"
-                href="https://ngrey9.github.io/veristack-studio/#contact"
+                data-polar-checkout="vaultshield-team"
+                href="https://buy.polar.sh/polar_cl_soDAz1LrPLMdegwSv8tk5uU4MRdhrdRj1s2LY0YdeAe"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Request Pro Team ($49)
+                Buy Pro Team — $49 ↗
               </a>
             </article>
           </div>

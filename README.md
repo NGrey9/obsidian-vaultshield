@@ -55,7 +55,12 @@ VaultShield solves this locally with algorithmic verification instead of noisy n
 | Deterministic Pseudonymization + Session Pseudonym Map | Locked (fail-closed) | Included |
 | Zero telemetry & 100% local note processing | Guaranteed | Guaranteed |
 
-Pro licenses (`VSHIELD-...` for Solo, `VSHIELD-TEAM-...` for Team) are validated fail-closed against Polar.sh only when you explicitly enter a key in Settings. Contact [VeriStack Studio](https://ngrey9.github.io/veristack-studio/#contact) or email `nguyennhanqng123@gmail.com` for Solo ($24) or Team ($49) licensing.
+### Live Polar.sh USD Checkouts (Instant License Key · 14-Day Refund Guarantee)
+
+- **VaultShield Pro Solo — `$24` One-Time (`VSHIELD-...` · 3 devices):** [Buy Pro Solo ($24) via Polar.sh](https://buy.polar.sh/polar_cl_R03T6zzlREf8CQoz9aMsKToWfpHrIcNnqFak44UNwpH) (`https://buy.polar.sh/polar_cl_R03T6zzlREf8CQoz9aMsKToWfpHrIcNnqFak44UNwpH`)
+- **VaultShield Pro Team — `$49` One-Time (`VSHIELD-TEAM-...` · 10 seats):** [Buy Pro Team ($49) via Polar.sh](https://buy.polar.sh/polar_cl_soDAz1LrPLMdegwSv8tk5uU4MRdhrdRj1s2LY0YdeAe) (`https://buy.polar.sh/polar_cl_soDAz1LrPLMdegwSv8tk5uU4MRdhrdRj1s2LY0YdeAe`)
+
+Pro licenses (`VSHIELD-...` for Solo, `VSHIELD-TEAM-...` for Team) are fulfilled by **Polar.sh (Merchant of Record)** with global VAT/GST invoicing and validated fail-closed only when you explicitly enter a key in Settings. For team procurement or support, visit [VeriStack Studio](https://ngrey9.github.io/veristack-studio/#contact) or email `nguyennhanqng123@gmail.com`.
 
 ---
 

@@ -19,6 +19,18 @@ import { runCli } from '../src/cli.js';
 
 const projectRoot = resolve(import.meta.dirname, '..', '..');
 
+const EXPECTED_STRICT_CSP =
+  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none';";
+
+const POLAR_VAULTSHIELD_SOLO =
+  'https://buy.polar.sh/polar_cl_R03T6zzlREf8CQoz9aMsKToWfpHrIcNnqFak44UNwpH';
+const POLAR_VAULTSHIELD_TEAM =
+  'https://buy.polar.sh/polar_cl_soDAz1LrPLMdegwSv8tk5uU4MRdhrdRj1s2LY0YdeAe';
+const ALLOWED_POLAR_CHECKOUT_URLS = new Set<string>([
+  POLAR_VAULTSHIELD_SOLO,
+  POLAR_VAULTSHIELD_TEAM,
+]);
+
 function walkFiles(
   dir: string,
   ignoreDirs: Set<string>,
@@ -251,6 +263,10 @@ describe('Obsidian Plugin Review Bot, OpenSSF Governance & Release Pack Audit', 
       const html = readFileSync(join(docsDir, htmlFile), 'utf8');
       assert.match(html, /^<!doctype html>/i, `docs/${htmlFile}: missing doctype`);
       assert.match(html, /<html\s+lang="en"/i, `docs/${htmlFile}: missing lang=en`);
+      assert.ok(
+        html.includes(`content="${EXPECTED_STRICT_CSP}"`),
+        `docs/${htmlFile}: missing exact Strict CSP (connect-src 'none')`,
+      );
       assert.equal(/\son[a-z]+\s*=/i.test(html), false, `docs/${htmlFile}: inline handler forbidden`);
       assert.equal(/\sstyle\s*=/i.test(html), false, `docs/${htmlFile}: inline style forbidden`);
       assert.equal(
@@ -258,6 +274,16 @@ describe('Obsidian Plugin Review Bot, OpenSSF Governance & Release Pack Audit', 
         false,
         `docs/${htmlFile}: external CDN forbidden`,
       );
+      // Verify every target="_blank" link sets rel="noopener noreferrer"
+      const blankAnchorRe = /<a\b[^>]*\btarget="_blank"[^>]*>/gi;
+      let aMatch: RegExpExecArray | null;
+      while ((aMatch = blankAnchorRe.exec(html)) !== null) {
+        assert.match(
+          aMatch[0],
+          /\brel="noopener noreferrer"/i,
+          `docs/${htmlFile}: target="_blank" missing rel="noopener noreferrer" in ${aMatch[0]}`,
+        );
+      }
       // Verify all href/src links are subpath-safe (no leading '/' root-absolute refs)
       const refRe = /\b(?:href|src)="([^"]+)"/g;
       let m: RegExpExecArray | null;
@@ -273,6 +299,26 @@ describe('Obsidian Plugin Review Bot, OpenSSF Governance & Release Pack Audit', 
         }
       }
     }
+
+    // Verify exact 2/2 live Polar.sh USD checkout links in docs/index.html and README.md
+    const indexHtml = readFileSync(join(docsDir, 'index.html'), 'utf8');
+    const readmeMd = readFileSync(join(projectRoot, 'README.md'), 'utf8');
+    const indexPolarUrls = new Set(
+      indexHtml.match(/https:\/\/buy\.polar\.sh\/[A-Za-z0-9_-]+/g) ?? [],
+    );
+    assert.deepEqual(
+      indexPolarUrls,
+      ALLOWED_POLAR_CHECKOUT_URLS,
+      'docs/index.html must contain exact 2/2 authorized VaultShield Polar.sh checkout links',
+    );
+    const readmePolarUrls = new Set(
+      readmeMd.match(/https:\/\/buy\.polar\.sh\/[A-Za-z0-9_-]+/g) ?? [],
+    );
+    assert.deepEqual(
+      readmePolarUrls,
+      ALLOWED_POLAR_CHECKOUT_URLS,
+      'README.md must contain exact 2/2 authorized VaultShield Polar.sh checkout links',
+    );
   });
 
   it('enforces zero unsafe HTML sinks, zero dynamic eval, zero workspace/placeholder/secret leaks across repo', () => {
@@ -295,7 +341,6 @@ describe('Obsidian Plugin Review Bot, OpenSSF Governance & Release Pack Audit', 
       new RegExp(['tra', 'cks/'].join(''), 'i'),
       new RegExp(`\\b${['YO', 'UR_'].join('')}[A-Z0-9_]+`),
       new RegExp(`\\b(?:${['TO', 'DO'].join('')}|${['TB', 'D'].join('')})\\b`),
-      new RegExp(`https?://(?:${['bu', 'y'].join('')}|${['check', 'out'].join('')})\\.polar\\.sh/`, 'i'),
       // Secret token literals (GH013 guard)
       new RegExp(`\\b${['sk', 'proj'].join('-')}-[A-Za-z0-9_-]{20,}\\b`),
       new RegExp(`\\b${['sk', 'ant', 'api'].join('-')}\\d{2}-[A-Za-z0-9_-]{20,}\\b`),
@@ -321,6 +366,25 @@ describe('Obsidian Plugin Review Bot, OpenSSF Governance & Release Pack Audit', 
           re.test(content),
           false,
           `Forbidden leak/placeholder pattern ${re} found in ${file}`,
+        );
+      }
+      // Enforce strict allowlist on any Polar.sh checkout links across the repo
+      const polarRe = new RegExp(
+        `https?://(?:${['bu', 'y'].join('')}|${['check', 'out'].join('')})\\.polar\\.sh/[^\\s"'<>\`)]+`,
+        'gi',
+      );
+      for (const match of content.matchAll(polarRe)) {
+        const url = match[0];
+        assert.ok(
+          ALLOWED_POLAR_CHECKOUT_URLS.has(url),
+          `Unauthorized Polar.sh checkout URL ${url} found in ${file}`,
+        );
+        const relPath = file.slice(projectRoot.length + 1).replace(/\\/g, '/');
+        assert.ok(
+          relPath === 'docs/index.html' ||
+            relPath === 'README.md' ||
+            relPath.startsWith('tests/'),
+          `Polar.sh checkout URL must not appear in ${relPath}`,
         );
       }
     }
