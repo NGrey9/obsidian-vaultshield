@@ -1,0 +1,181 @@
+/* VaultShield Redactor — Obsidian Plugin Styles (strictly scoped to .vaultshield-*) */
+
+.vaultshield-status-bar {
+  font-variant-numeric: tabular-nums;
+}
+
+.vaultshield-settings .vaultshield-license-card {
+  padding: 12px 14px;
+  margin: 8px 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+}
+
+.vaultshield-settings .vaultshield-status-pill {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: var(--font-ui-smaller);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.vaultshield-settings .vaultshield-status-active {
+  background-color: rgba(16, 185, 129, 0.18);
+  color: var(--color-green, #10b981);
+}
+
+.vaultshield-settings .vaultshield-status-free {
+  background-color: rgba(139, 92, 246, 0.18);
+  color: var(--interactive-accent);
+}
+
+.vaultshield-settings .vaultshield-license-note {
+  margin: 4px 0 8px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.vaultshield-settings .vaultshield-pro-locked {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px dashed var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.vaultshield-modal .vaultshield-modal-title {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.vaultshield-modal .vaultshield-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.vaultshield-modal .vaultshield-stat-card {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--background-modifier-border);
+  background-color: var(--background-secondary);
+}
+
+.vaultshield-modal .vaultshield-stat-label {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.vaultshield-modal .vaultshield-stat-value {
+  font-size: 1.2em;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.vaultshield-modal .vaultshield-export-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background-color: var(--background-secondary);
+}
+
+.vaultshield-modal .vaultshield-export-label {
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+  margin-right: auto;
+}
+
+.vaultshield-modal .vaultshield-btn {
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.vaultshield-modal .vaultshield-btn-primary {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.vaultshield-modal .vaultshield-btn-locked {
+  opacity: 0.72;
+}
+
+.vaultshield-modal .vaultshield-btn-danger {
+  background-color: var(--text-error);
+  color: var(--text-on-accent);
+}
+
+.vaultshield-modal .vaultshield-btn-small {
+  padding: 2px 8px;
+  font-size: var(--font-ui-smaller);
+}
+
+.vaultshield-modal .vaultshield-table-wrap {
+  max-height: 360px;
+  overflow-y: auto;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+}
+
+.vaultshield-modal .vaultshield-findings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-ui-small);
+}
+
+.vaultshield-modal .vaultshield-findings-table th,
+.vaultshield-modal .vaultshield-findings-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.vaultshield-modal .vaultshield-sev {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.75em;
+  font-weight: 700;
+}
+
+.vaultshield-modal .vaultshield-sev-critical {
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+.vaultshield-modal .vaultshield-sev-high {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #f59e0b;
+}
+
+.vaultshield-modal .vaultshield-sev-medium {
+  background-color: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.vaultshield-modal .vaultshield-sev-low {
+  background-color: rgba(156, 163, 175, 0.2);
+  color: var(--text-muted);
+}
+
+.vaultshield-modal .vaultshield-clean-banner {
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  background-color: rgba(16, 185, 129, 0.12);
+}
+
+.vaultshield-modal .vaultshield-confirm-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}

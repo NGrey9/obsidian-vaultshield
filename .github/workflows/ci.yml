@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify VaultShield (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Strict TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Build plugin bundle, browser demo & release-1.0.0 assets
+        run: npm run build
+
+      - name: Run full unit, adversarial, CLI, SARIF & Obsidian Review Bot suite
+        run: npm test
+
+      - name: Verify reproducible root release assets (0 uncommitted diff)
+        run: git diff --exit-code -- main.js docs/app.js manifest.json styles.css versions.json

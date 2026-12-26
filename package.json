@@ -1,0 +1,66 @@
+{
+  "name": "vaultshield-redactor",
+  "version": "1.0.0",
+  "description": "VaultShield — Local-First Secret, PII & AI-Prompt Redaction Guard for Obsidian notes, obsidian-git pre-commit hooks, and SARIF 2.1.0 vault audits.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Nguyen Thanh Nhan (VeriStack Studio) <nguyennhanqng123@gmail.com>",
+  "homepage": "https://ngrey9.github.io/obsidian-vaultshield/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/obsidian-vaultshield.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NGrey9/obsidian-vaultshield/issues"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "bin": {
+    "vaultshield": "./dist/src/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./scanner": {
+      "types": "./dist/src/core/scanner.d.ts",
+      "import": "./dist/src/core/scanner.js"
+    },
+    "./redactor": {
+      "types": "./dist/src/core/redactor.d.ts",
+      "import": "./dist/src/core/redactor.js"
+    },
+    "./polar-license": {
+      "types": "./dist/src/core/polar-license.d.ts",
+      "import": "./dist/src/core/polar-license.js"
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.test-dist', { recursive: true, force: true }); fs.rmSync('main.js', { force: true }); })\"",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "cli": "node dist/src/cli.js"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "secret-scanner",
+    "pii-redaction",
+    "ai-prompt-safety",
+    "sarif",
+    "obsidian-git",
+    "local-first",
+    "privacy"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.3"
+  }
+}

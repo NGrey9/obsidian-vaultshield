@@ -1,0 +1,11 @@
+{
+  "id": "vaultshield-redactor",
+  "name": "VaultShield Redactor",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Local-first secret, PII, and AI-prompt redaction guard for notes before Git sync, publishing, or LLM sharing.",
+  "author": "Nguyen Thanh Nhan (VeriStack Studio)",
+  "authorUrl": "https://ngrey9.github.io/veristack-studio/",
+  "fundingUrl": "https://ngrey9.github.io/veristack-studio/#contact",
+  "isDesktopOnly": false
+}
