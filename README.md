@@ -2,9 +2,10 @@
 
 **VaultShield** (`vaultshield-redactor`) is a local-first **Obsidian Community Plugin** (`isDesktopOnly: false` — Desktop, iOS & Android) and companion **`obsidian-git` pre-commit CLI** with **zero external runtime dependencies**.
 
-- **Interactive Browser Redactor & Docs:** [https://ngrey9.github.io/obsidian-vaultshield/](https://ngrey9.github.io/obsidian-vaultshield/)
-- **Source Repository:** [https://github.com/NGrey9/obsidian-vaultshield](https://github.com/NGrey9/obsidian-vaultshield)
-- **GitHub Release (`1.0.0`):** [https://github.com/NGrey9/obsidian-vaultshield/releases/tag/1.0.0](https://github.com/NGrey9/obsidian-vaultshield/releases/tag/1.0.0)
+- **Interactive Browser Redactor & Docs (100% Offline Strict CSP):** [https://ngrey9.github.io/obsidian-vaultshield/](https://ngrey9.github.io/obsidian-vaultshield/)
+- **Source Repository & Release (`1.0.0`):** [https://github.com/NGrey9/obsidian-vaultshield](https://github.com/NGrey9/obsidian-vaultshield) · [Release `1.0.0`](https://github.com/NGrey9/obsidian-vaultshield/releases/tag/1.0.0)
+- **Live Polar.sh USD Checkout (Instant License Key · [14-Day Refund Policy](https://ngrey9.github.io/obsidian-vaultshield/refund.html)):**
+  - **[Buy Pro Solo (`$24` USD one-time · 3 devices)](https://buy.polar.sh/polar_cl_R03T6zzlREf8CQoz9aMsKToWfpHrIcNnqFak44UNwpH)** · **[Buy Pro Team (`$49` USD one-time · 10 seats)](https://buy.polar.sh/polar_cl_soDAz1LrPLMdegwSv8tk5uU4MRdhrdRj1s2LY0YdeAe)** · [Customer Portal](https://polar.sh/ngrey9-studio/portal)
 - **Maintainer & Studio:** [Nguyen Thanh Nhan (VeriStack Studio)](https://ngrey9.github.io/veristack-studio/) · `nguyennhanqng123@gmail.com`
 
 It understands Obsidian Markdown structure — YAML frontmatter, fenced code blocks, inline code spans, `[[wikilinks]]`, callouts, and URL query parameters — so you can safely paste notes into ChatGPT/Claude/Cursor, redact sensitive notes in place, and catch leaked credentials before syncing via `obsidian-git` or publishing to Obsidian Publish.
